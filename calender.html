@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <!--HEADER DATA-->
+    <head>
+        <title>Mr Stanfield Appreciation Club</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Shadows+Into+Light&display=swap" rel="stylesheet">
+        <link href="style.css" rel="stylesheet">
+    </head>
+
+
+    <!--CSS-->
+    <style>
+    </style>
+
+    <!--HTML/PHP-->
+    <body>
+        <ul>
+            <li><a href="index.html">Home page!</a></li>
+            <li><a href="calender.html" class="active">Schedule</a></li>
+        </ul>
+        <div id="titleSection">
+            <h1>Mr Stanfield Appreciation Club</h1>
+            <h2>The Smarter Things in life</h2>
+        </div>
+        <div id="content">
+            <h2 id="title">Official Appreciation Club Schedule</h2>
+            <table id="schedule">
+                <tr>
+                    <th class="head">Week</th>
+                    <th class="head">Sunday</th>
+                    <th class="head">Monday</th>
+                    <th class="head">Tuesday</th>
+                    <th class="head">Wednesday</th>
+                    <th class="head">Thursday</th>
+                    <th class="head">Friday</th>
+                    <th class="head">Saturday</th>
+                </tr>
+            </table>
+            <br>
+        </div>
+    </body>
+
+    <!-- JS -->
+    <script>
+        const cancelled = [
+            "07/12/2025,0"
+        ]
+        const colbyindex = {
+            0:["Club Meeting", "lightgreen"],
+            1:["Personal Appreciation", "lightblue"],
+            2:["Nothing Scheduled", "white"],
+            3:["Prayer to Python", "orange"],
+            4:["Holy Day", "gold"],
+            5:["Nothing Scheduled", "white"],
+            6:["Respect HTML", "green"],
+        }
+        function getLastSunday(d) {
+            let t = new Date(d);
+            t.setDate(t.getDate() - t.getDay());
+            return t;
+        }
+
+        function getSunUntil26(){
+            let lastSunday = getLastSunday(new Date());
+            const d = new Date(new Date().getFullYear()+1, 0, 1);
+            let sundays = [lastSunday.toLocaleDateString()];
+            while (lastSunday < d) {
+                lastSunday.setDate(lastSunday.getDate() + 7)
+                if (lastSunday > d){
+                    break;
+                }
+                sundays.push(lastSunday.toLocaleDateString());
+            }
+            return sundays;
+
+        }
+        function canceler(){
+            const table = document.getElementById("schedule");
+            cancelled.forEach(value => {
+                const data = value.split(",");
+                console.log(data);
+                Array.from(table.rows).forEach(row => {
+                    console.log(row.cells);
+                    if (row.cells[0].textContent === data[0]){
+                        row.cells[parseInt(data[1])+1].textContent = "Cancelled";
+                        row.cells[parseInt(data[1])+1].style.backgroundColor = "red";
+                    }
+                })
+            })
+        }
+
+        function createSchedule(){
+            let rows = getSunUntil26();
+            console.log(rows);
+            let table = document.getElementById('schedule');
+            console.log(table);
+            rows.forEach((row, index) => {
+                table.insertRow(-1).insertCell(0).textContent = rows[index];
+                table.rows[table.rows.length -1].cells[0].style.backgroundColor = "#4b8bbe";
+                for (let i = 0; i < 7; i++){
+                    table.rows[table.rows.length -1].insertCell(-1)
+                    table.rows[table.rows.length -1].cells[i+1].textContent = colbyindex[i][0];
+                    table.rows[table.rows.length -1].cells[i+1].style.backgroundColor = colbyindex[i][1];
+                }
+            })
+            console.log(table);
+            canceler();
+        }
+        createSchedule();
+    </script>
+</html>

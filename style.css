@@ -1,0 +1,87 @@
+ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    background-color: #333333;
+    display: flex;
+}
+table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 99%;
+    margin: auto;
+}
+
+td, th {
+    border: 1px solid black;
+    text-align: left;
+    padding: 8px;
+    width: 12.5%;
+}
+ul li a {
+    display: block;
+    color: white;
+    padding: 14px 16px;
+    text-decoration: none;
+    border: solid 1px white;
+    margin-left: 3px;
+}
+ul li a:hover:not(.active) {
+    background-color: gray ;
+}
+.active{
+    background-color: #2f5b80 ;
+}
+body {
+    background-color: #4b8bbe;
+}
+.head{
+    background-color: #4b8bbe;
+}
+#content {
+    background-color: white;
+}
+#title {
+    text-align: center;
+}
+p, h1, h2, h3, h4, h5, h6 {
+    color: black;
+}
+h1 {
+    margin-bottom: 0; /* remove bottom margin */
+}
+
+h2 {
+    margin-top: 0;    /* remove top margin */
+}
+#titleSection {
+    text-align: center;
+    background-color: white;
+}
+.testimonial {
+    font-family: "Shadows Into Light", cursive;
+    font-size: x-large;
+}
+#testimonials {
+    text-align: center;
+    background-color: white;
+}
+div {
+    margin-left: auto;
+    margin-right: auto;
+    width: 99%
+}
+.testimonials {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    width: 90%;
+    color: black;
+    background-color: whitesmoke;
+    margin-bottom: 10px;
+    border: 2px solid black;
+}
+#content p{
+    text-align: center;
+    margin-top: 0;
+}
